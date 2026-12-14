@@ -10,6 +10,22 @@
     手動のマウス・キーボード操作を検知すると自動操作を止め、操作が止まってから -ResumeAfterSec 秒後に再開します。
     マウスは SendInput の相対移動で動かし、ずれは位置補正で戻します。実行中はスリープ・画面オフも防止します。
 
+    ■ 動かす際の手順（インストールせずに使う場合。Setup-Jiggler.cmd でインストールする場合は 2 だけで済みます）
+    1. ps1 を PowerShell に関連付ける
+       ps1 を右クリック →［プログラムから開く］→［別のプログラムを選択］→
+       C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe を選び、［常にこのアプリを使う］にチェックを付けます。
+       ※ この起動方法では、ps1 を置くフォルダのパスに空白を含めないでください。
+    2. ダウンロードしたファイルのブロックを解除する
+       ファイルを右クリック →［プロパティ］→［全般］タブの［セキュリティ］で［許可する］にチェックを付けて［OK］。
+       ZIP で受け取った場合は、展開する前に ZIP のブロックを解除すると中のファイルもまとめて解除されます。
+       （PowerShell では Unblock-File .\Jiggler.ps1 でも同じです）
+    3. 実行ポリシーを必要最低限のレベルで有効にする
+       PowerShell で次を実行します（現在のユーザーだけに適用、管理者権限は不要）。
+         Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+       RemoteSigned は、ローカルのスクリプトとブロックを解除したファイルだけを実行でき、
+       インターネットから入手した署名のないスクリプトは実行しません。
+       確認は Get-ExecutionPolicy -List。グループポリシーで指定されている場合はそちらが優先されます。
+
 .PARAMETER NoGui
     GUI を開かずに実行します。Ctrl+C / Ctrl+D で後片付けをして終了します。既定値: オフ（GUI で常駐）
 .PARAMETER Mode

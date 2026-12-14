@@ -21,26 +21,46 @@ Windows 向けのマウスジグラーです。PowerShell スクリプト 1 フ�
 
 ### インストールする場合
 
-1. `Jiggler.ps1` と `Setup-Jiggler.cmd` を同じフォルダに置きます。
+1. `Jiggler.ps1` と `Setup-Jiggler.cmd` を同じフォルダに置き、下の「2. ダウンロードしたファイルのブロックを解除する」の手順で両方のブロックを解除します。
 2. `Setup-Jiggler.cmd` をダブルクリックします。
 3. 必要なオプションを選んで「インストール」を押します。
    - スタートメニューにショートカットを作成する
    - Windows の起動時に通知領域に常駐する
    - インストール後に起動する
 
+インストールする場合、関連付けと実行ポリシーの設定は不要です（インストーラーが起動コマンドで `-ExecutionPolicy RemoteSigned` を指定します）。
+
 インストール先は `%LOCALAPPDATA%\MouseJiggler` です。上書きインストールでは、保存済みの設定と記録を引き継ぎます。アンインストールも同じ画面から行えます。
 
 ### インストールせずに使う場合
 
-`Jiggler.ps1` を右クリックし、「PowerShell で実行」を選びます。
+最初に一度だけ、次の 3 つの準備をします。
+
+1. **ps1 を PowerShell に関連付ける**
+   `Jiggler.ps1` を右クリック →［プログラムから開く］→［別のプログラムを選択］→ `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe` を選び、［常にこのアプリを使う］にチェックを付けます。
+   Windows の既定では、ps1 をダブルクリックしてもメモ帳で開くだけで実行されません。
+   この起動方法では、`Jiggler.ps1` を置くフォルダのパスに空白を含めないでください。
+2. **ダウンロードしたファイルのブロックを解除する**
+   ファイルを右クリック →［プロパティ］→［全般］タブ下部の［セキュリティ］で［許可する］にチェックを付けて［OK］を押します。
+   ZIP で受け取った場合は、展開する前に ZIP のブロックを解除すると、中のファイルもまとめて解除されます。
+   PowerShell では `Unblock-File .\Jiggler.ps1` でも同じです。
+3. **実行ポリシーを必要最低限のレベルで有効にする**
+   PowerShell を開いて次を実行します。現在のユーザーだけに適用され、管理者権限は不要です。
+
+   ```powershell
+   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+   ```
+
+   `RemoteSigned` は、ローカルのスクリプトとブロックを解除したファイルだけを実行でき、インターネットから入手した署名のないスクリプトは実行しない設定です。
+   現在の設定は `Get-ExecutionPolicy -List` で確認できます。グループポリシーで指定されている場合は、そちらが優先されます。
+
+準備ができたら、`Jiggler.ps1` をダブルクリックすると通知領域に常駐します。
 
 コマンドから起動する場合は次のとおりです。
 
 ```powershell
-powershell -ExecutionPolicy RemoteSigned -File .\Jiggler.ps1
+powershell -File .\Jiggler.ps1
 ```
-
-インターネットからダウンロードしたファイルは、先に `Unblock-File .\Jiggler.ps1` を実行してください。
 
 ## 画面
 
